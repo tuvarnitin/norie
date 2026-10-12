@@ -10,7 +10,7 @@ export default function Hero() {
   const { openProduct } = useShop();
   return (
     <section id="top" aria-labelledby="h1">
-      <div className="glow"></div>
+      {/* <div className="glow"></div> */}
       <div>
         <p className="lab hd">Noiré Parfums — Maison de parfum</p>
         <h1 id="h1">

@@ -388,6 +388,10 @@ h2 {
   display: grid;
   place-items: center;
 }
+.composition-model-placeholder {
+  width: 100%;
+  min-height: 320px;
+}
 
 .cb canvas {
   display: block;
@@ -415,6 +419,102 @@ h2 {
 
 .cs h3 {
   font-size: clamp(1.8rem, 3.4vw, 3rem);
+}
+
+
+.composition-model-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+
+.composition-model-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.composition-bottle {
+  position: relative;
+  width: 170px;
+  height: 220px;
+  margin-top: 45px;
+  border: 1px solid rgba(194, 155, 83, 0.7);
+  border-radius: 12px 12px 20px 20px;
+  background: linear-gradient(
+    100deg,
+    #160d08 0%,
+    #573019 38%,
+    #26140b 72%,
+    #100b08 100%
+  );
+  box-shadow:
+    inset 9px 0 12px rgba(255, 225, 167, 0.12),
+    0 22px 55px rgba(0, 0, 0, 0.3);
+  transform: rotateY(-10deg);
+}
+
+.composition-bottle-cap {
+  position: absolute;
+  width: 72px;
+  height: 56px;
+  left: 50%;
+  top: -58px;
+  transform: translateX(-50%);
+  border: 1px solid #494039;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111 0px,
+    #292929 3px,
+    #141414 6px
+  );
+}
+
+.composition-bottle-collar {
+  position: absolute;
+  width: 52px;
+  height: 12px;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #8b6731,
+    #e2c27c,
+    #8b6731
+  );
+}
+
+.composition-bottle-label {
+  position: absolute;
+  top: 68px;
+  left: 10%;
+  width: 80%;
+  min-height: 82px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #d8b66e;
+  background: #0c0b0a;
+  border: 1px solid rgba(194, 155, 83, 0.55);
+  letter-spacing: 2px;
+}
+
+.composition-bottle-label span {
+  font-size: 12px;
+}
+
+.composition-bottle-label small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
 }
 
 @media (max-width: 820px) {
@@ -824,8 +924,11 @@ dialog::backdrop {
   width: min(440px, 100%);
 }
 
+
 .dp {
+  width: 70%;
   display: grid;
+  place-items: center;
   grid-template-columns: 1fr 1fr;
   gap: 36px;
   padding: 44px;

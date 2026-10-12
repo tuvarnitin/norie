@@ -4,7 +4,15 @@ import dynamic from 'next/dynamic';
 import { findProduct } from '@/lib/data';
 import CompositionLink from './CompositionLink';
 
-const CompositionModel = dynamic(() => import('./CompositionModel'), { ssr: false, loading: () => null });
+const CompositionModel = dynamic(() => import("./CompositionModel"), {
+	ssr: false,
+	loading: () => (
+		<div
+			className="composition-model-placeholder"
+			aria-hidden="true"
+		/>
+	),
+});
 
 export default function Composition() {
   const santal = findProduct('santal');
